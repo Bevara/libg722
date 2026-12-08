@@ -1,0 +1,39 @@
+{
+    "name": "libg722",
+    "Format": [
+        "G722"
+    ],
+    "version": "1.0.0",
+    "description": "G.722 wideband audio decoder",
+    "filters": [
+        "g722dec"
+    ],
+    "help": "This filter decodes raw ITU-T G.722 wideband audio (.g722) using libg722, to 16-bit mono at 16 kHz. Raw G.722 carries no header: the coding mode defaults to 64 kbit/s, one code word per octet.",
+    "support": [
+        "audio"
+    ],
+    "sources": "https://bevara.ddns.net/sources/libg722.accessor",
+    "filter_source": {
+        "g722dec": "dec_g722.c"
+    },
+    "extension": {
+        "g722": "audio",
+        "722": "audio"
+    },
+    "using": [
+        "mm_solver_minimal_1.0.1",
+        "mm_solver_1.0.1",
+        "mm_solver_1.0.2",
+        "mm_solver_1.0.3",
+        "mm_solver_1.0.4",
+        "mm_solver_1.0.5",
+        "mm_solver_1.0.6",
+        "mm_solver_1.0.7",
+        "mm_solver_1.0.8"
+    ],
+    "patents": {
+        "status": "expired",
+        "note": "ITU-T G.722, 1988",
+        "checked": "2026-12-08"
+    }
+}
