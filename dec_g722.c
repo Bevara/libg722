@@ -14,8 +14,8 @@
  *  mode. The filter takes the whole file and decodes it at once. Its two
  *  options default to what nearly every raw G.722 file is - 64 kbit/s, one
  *  code word per octet, as ffmpeg, RTP (RFC 3551) and the ITU test sequences
- *  carry it - since the player page cannot pass a filter argument (AGENTS.md,
- *  limit 8).
+ *  carry it - since the player page cannot pass a filter argument (with=
+ *  only names modules).
  *
  *  The output is 16-bit mono at 16 kHz.
  */
@@ -57,7 +57,8 @@ static GF_Err g722dec_configure_pid(GF_Filter *filter, GF_FilterPid *pid, Bool i
 		return GF_NOT_SUPPORTED;
 
 	/* validated here rather than through an enum: a "|" list in the option
-	   table would turn the default into an index (AGENTS.md, limit 7) */
+	   table would turn the default into an index, and the filter would
+	   receive 0 */
 	if ((ctx->bitrate != 64000) && (ctx->bitrate != 56000) && (ctx->bitrate != 48000))
 	{
 		GF_LOG(GF_LOG_ERROR, GF_LOG_CODEC, ("[G722Dec] bitrate must be 64000, 56000 or 48000, got %u\n", ctx->bitrate));
@@ -70,8 +71,8 @@ static GF_Err g722dec_configure_pid(GF_Filter *filter, GF_FilterPid *pid, Bool i
 	if (!ctx->opid)
 		ctx->opid = gf_filter_pid_new(filter);
 
-	/* G.722 has a single geometry, so everything is final here (AGENTS.md,
-	   limit 6) */
+	/* G.722 has a single geometry, so everything is final here, where GPAC
+	   resolves the graph */
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_STREAM_TYPE, &PROP_UINT(GF_STREAM_AUDIO));
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_CODECID, &PROP_UINT(GF_CODECID_RAW));
 	gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_AUDIO_FORMAT, &PROP_UINT(GF_AUDIO_FMT_S16));
